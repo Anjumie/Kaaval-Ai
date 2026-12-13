@@ -42,6 +42,24 @@ class EvidenceUploadResponse(BaseModel):
 EvidenceUploadResponse.model_rebuild()
 
 
+class EvidenceRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    case_id: str
+    original_filename: str
+    file_type: str
+    mime_type: Optional[str] = None
+    file_size: Optional[int] = None
+    sha256_hash: str
+    source_label: Optional[str] = None
+    uploader_id: Optional[str] = None
+    parent_evidence_id: Optional[str] = None
+    kind: Optional[str] = None
+    uploaded_at: datetime
+    processing_status: str
+
+
 class CustodyEventRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -246,6 +264,44 @@ async def upload_evidence(
 
     session.commit()
     return _to_upload_response(evidence, deduplicated, child_responses)
+
+
+def _require_case_read_member(
+    case_id: str,
+    user: User = Depends(current_user),
+    session: Session = Depends(get_session),
+) -> Case:
+    case = session.get(Case, case_id)
+    if case is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Case not found",
+        )
+    membership = session.exec(
+        select(CaseMember).where(
+            CaseMember.case_id == case_id,
+            CaseMember.user_id == user.id,
+        )
+    ).first()
+    if membership is None:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Case membership required",
+        )
+    return case
+
+
+@router.get("/cases/{case_id}/evidence", response_model=List[EvidenceRead])
+def list_case_evidence(
+    case: Case = Depends(_require_case_read_member),
+    session: Session = Depends(get_session),
+) -> List[EvidenceRead]:
+    items = session.exec(
+        select(EvidenceFile)
+        .where(EvidenceFile.case_id == case.id)
+        .order_by(EvidenceFile.uploaded_at.desc())
+    ).all()
+    return [EvidenceRead.model_validate(item) for item in items]
 
 
 @router.get("/evidence/{evidence_id}/custody", response_model=List[CustodyEventRead])

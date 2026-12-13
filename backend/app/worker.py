@@ -3,7 +3,7 @@ import signal
 import time
 from pathlib import Path
 from typing import Callable, Dict, Optional
-
+from app.services.analysis import extract_case_entities
 from sqlmodel import Session
 
 from app.core.database import engine
@@ -134,8 +134,21 @@ def handle_extract(session: Session, job: Job) -> None:
 
 
 def handle_analyze_case(session: Session, job: Job) -> None:
-    """Stub handler for case analysis."""
-    logger.info("Stub ANALYZE_CASE job=%s case=%s", job.id, job.case_id)
+    """Run deterministic entity extraction for a case."""
+    if not job.case_id:
+        raise ValueError(f"ANALYZE_CASE job has no case_id: {job.id}")
+
+    entity_count = extract_case_entities(session, job.case_id)
+
+    job.result_status = "completed" if entity_count else "no_entities"
+    session.add(job)
+
+    logger.info(
+        "Completed case analysis job=%s case=%s entities=%s",
+        job.id,
+        job.case_id,
+        entity_count,
+    )
 
 
 def handle_reanalyze_lead(session: Session, job: Job) -> None:
