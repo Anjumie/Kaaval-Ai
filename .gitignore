@@ -27,3 +27,10 @@ data/pan12/**/*.txt
 data/*
 !data/.gitkeep
 
+
+# Local backend evidence and runtime data
+/backend/data/*
+!/backend/data/.gitkeep
+
+# Frontend build metadata
+/frontend/tsconfig.tsbuildinfo

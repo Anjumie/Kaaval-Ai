@@ -14,9 +14,10 @@ from app.core.config import settings
 from app.core.database import get_session
 from app.core.security import hash_password
 from app.main import app
-from app.models.database import Job, JobStatus, JobType, User, UserRole
+from app.models.database import Entity, Job, JobStatus, JobType, Message, User,UserRole
 from app.services.jobs import claim_ready, enqueue
 from app.worker import run_once
+from sqlmodel import select
 
 
 class JobQueueTests(unittest.TestCase):
