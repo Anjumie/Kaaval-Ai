@@ -1,0 +1,1480 @@
+{
+  "generated_at": "2026-12-15T17:15:12.805220+00:00",
+  "assignment_registry": "ml\\data\\pilot_assignments_english.json",
+  "source_files": [
+    "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\aditya_english_sample.jsonl",
+    "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl"
+  ],
+  "original_files_preserved": true,
+  "source_sha256": {
+    "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\aditya_english_sample.jsonl": "95d2c98d5efda0695609f45b02321495b10144c1c3bfbee980055cad44b6dce1",
+    "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl": "e66c3996202d2f230d118be52dc23b3f0047e0220fe5e1586ba8172358a2c5f5"
+  },
+  "output_dir": "data\\d2\\english_pilot",
+  "preserved_sidecar_file": "data\\d2\\english_pilot\\preserved_source_fields.jsonl",
+  "language_sidecar_file": "data\\d2\\english_pilot\\language_sidecar.jsonl",
+  "summary": {
+    "total_source_conversations_inspected": 120,
+    "successful_d2_conversions": 0,
+    "confirmed_assignments_awaiting_source": 5,
+    "missing_or_pending_assignments": 120,
+    "invalid_records": 0,
+    "validation_error_count": 0
+  },
+  "successful_conversions": [],
+  "confirmed_assignments_awaiting_source": [
+    {
+      "conversation_id": "pilot-conv-001",
+      "target_actor_id": "actor_a",
+      "speaker_roles": {
+        "actor_a": "target_actor",
+        "actor_b": "non_target"
+      },
+      "template_family": "pilot-fam-001",
+      "guideline_version": "docs/annotation_guidelines.md@v1",
+      "observed_message_ids_in_annotator_01_pdf": [
+        "m-002",
+        "m-003",
+        "m-004",
+        "m-005",
+        "m-006",
+        "m-007",
+        "m-008",
+        "m-009",
+        "m-010",
+        "m-011"
+      ],
+      "reason": "Target assignment is confirmed, but raw conversation JSON/XLSX source file is not present in workspace."
+    },
+    {
+      "conversation_id": "pilot-conv-002",
+      "target_actor_id": "actor_a",
+      "speaker_roles": {
+        "actor_a": "target_actor",
+        "actor_b": "non_target"
+      },
+      "template_family": "pilot-fam-002",
+      "guideline_version": "docs/annotation_guidelines.md@v1",
+      "observed_message_ids_in_annotator_01_pdf": [
+        "m-001",
+        "m-002",
+        "m-003",
+        "m-004",
+        "m-005",
+        "m-006",
+        "m-007",
+        "m-008",
+        "m-009",
+        "m-010"
+      ],
+      "reason": "Target assignment is confirmed, but raw conversation JSON/XLSX source file is not present in workspace."
+    },
+    {
+      "conversation_id": "pilot-conv-003",
+      "target_actor_id": "actor_a",
+      "speaker_roles": {
+        "actor_a": "target_actor",
+        "actor_b": "non_target"
+      },
+      "template_family": "pilot-fam-003",
+      "guideline_version": "docs/annotation_guidelines.md@v1",
+      "observed_message_ids_in_annotator_01_pdf": [
+        "m-001",
+        "m-002",
+        "m-003",
+        "m-004",
+        "m-005",
+        "m-006",
+        "m-007",
+        "m-008",
+        "m-009",
+        "m-010"
+      ],
+      "reason": "Target assignment is confirmed, but raw conversation JSON/XLSX source file is not present in workspace."
+    },
+    {
+      "conversation_id": "pilot-conv-004",
+      "target_actor_id": "actor_a",
+      "speaker_roles": {
+        "actor_a": "target_actor",
+        "actor_b": "non_target"
+      },
+      "template_family": "pilot-fam-004",
+      "guideline_version": "docs/annotation_guidelines.md@v1",
+      "observed_message_ids_in_annotator_01_pdf": [
+        "m-001",
+        "m-002",
+        "m-003",
+        "m-004",
+        "m-005",
+        "m-006",
+        "m-007",
+        "m-008",
+        "m-009",
+        "m-010"
+      ],
+      "reason": "Target assignment is confirmed, but raw conversation JSON/XLSX source file is not present in workspace."
+    },
+    {
+      "conversation_id": "pilot-conv-005",
+      "target_actor_id": "actor_a",
+      "speaker_roles": {
+        "actor_a": "target_actor",
+        "actor_b": "non_target"
+      },
+      "template_family": "pilot-fam-005",
+      "guideline_version": "docs/annotation_guidelines.md@v1",
+      "observed_message_ids_in_annotator_01_pdf": [
+        "m-002",
+        "m-003",
+        "m-004",
+        "m-005",
+        "m-006",
+        "m-007",
+        "m-008",
+        "m-009",
+        "m-010"
+      ],
+      "reason": "Target assignment is confirmed, but raw conversation JSON/XLSX source file is not present in workspace."
+    }
+  ],
+  "missing_assignments": [
+    {
+      "conversation_id": "SYN_ADI_0001",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\aditya_english_sample.jsonl",
+      "line_number": 1,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    },
+    {
+      "conversation_id": "SYN_ADI_0002",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\aditya_english_sample.jsonl",
+      "line_number": 2,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    },
+    {
+      "conversation_id": "SYN_ADI_0003",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\aditya_english_sample.jsonl",
+      "line_number": 3,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    },
+    {
+      "conversation_id": "SYN_ADI_0004",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\aditya_english_sample.jsonl",
+      "line_number": 4,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    },
+    {
+      "conversation_id": "SYN_ADI_0005",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\aditya_english_sample.jsonl",
+      "line_number": 5,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    },
+    {
+      "conversation_id": "SYN_ADI_0006",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\aditya_english_sample.jsonl",
+      "line_number": 6,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    },
+    {
+      "conversation_id": "SYN_ADI_0007",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\aditya_english_sample.jsonl",
+      "line_number": 7,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    },
+    {
+      "conversation_id": "SYN_ADI_0008",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\aditya_english_sample.jsonl",
+      "line_number": 8,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    },
+    {
+      "conversation_id": "SYN_ADI_0009",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\aditya_english_sample.jsonl",
+      "line_number": 9,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    },
+    {
+      "conversation_id": "SYN_ADI_0010",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\aditya_english_sample.jsonl",
+      "line_number": 10,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    },
+    {
+      "conversation_id": "SYN_ADI_0001",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 1,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    },
+    {
+      "conversation_id": "SYN_ADI_0002",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 2,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    },
+    {
+      "conversation_id": "SYN_ADI_0003",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 3,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    },
+    {
+      "conversation_id": "SYN_ADI_0004",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 4,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    },
+    {
+      "conversation_id": "SYN_ADI_0005",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 5,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    },
+    {
+      "conversation_id": "SYN_ADI_0006",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 6,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    },
+    {
+      "conversation_id": "SYN_ADI_0007",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 7,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    },
+    {
+      "conversation_id": "SYN_ADI_0008",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 8,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    },
+    {
+      "conversation_id": "SYN_ADI_0009",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 9,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    },
+    {
+      "conversation_id": "SYN_ADI_0010",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 10,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    },
+    {
+      "conversation_id": "SYN_ADI_0011",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 11,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0012",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 12,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0013",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 13,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0014",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 14,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0015",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 15,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0016",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 16,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0017",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 17,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0018",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 18,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0019",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 19,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0020",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 20,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0021",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 21,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0022",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 22,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0023",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 23,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0024",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 24,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0025",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 25,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0026",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 26,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0027",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 27,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0028",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 28,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0029",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 29,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0030",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 30,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0031",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 31,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0032",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 32,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0033",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 33,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0034",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 34,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0035",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 35,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0036",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 36,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0037",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 37,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0038",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 38,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0039",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 39,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0040",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 40,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0041",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 41,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0042",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 42,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0043",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 43,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0044",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 44,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0045",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 45,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0046",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 46,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0047",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 47,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0048",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 48,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0049",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 49,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0050",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 50,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0051",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 51,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0052",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 52,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0053",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 53,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0054",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 54,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0055",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 55,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0056",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 56,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0057",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 57,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0058",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 58,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0059",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 59,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0060",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 60,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0061",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 61,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0062",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 62,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0063",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 63,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0064",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 64,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0065",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 65,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0066",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 66,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0067",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 67,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0068",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 68,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0069",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 69,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0070",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 70,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0071",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 71,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0072",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 72,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0073",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 73,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0074",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 74,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0075",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 75,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0076",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 76,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0077",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 77,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0078",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 78,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0079",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 79,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0080",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 80,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0081",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 81,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0082",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 82,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0083",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 83,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0084",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 84,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0085",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 85,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0086",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 86,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0087",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 87,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0088",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 88,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0089",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 89,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0090",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 90,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0091",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 91,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0092",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 92,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0093",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 93,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0094",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 94,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0095",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 95,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0096",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 96,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0097",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 97,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0098",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 98,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0099",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 99,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0100",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 100,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0101",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 101,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0102",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 102,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0103",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 103,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0104",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 104,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0105",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 105,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0106",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 106,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0107",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 107,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0108",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 108,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0109",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 109,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    },
+    {
+      "conversation_id": "SYN_ADI_0110",
+      "source_file": "C:\\Users\\singe\\OneDrive\\Desktop\\KAAVAL AI\\Kaaval-Ai\\data\\synthetic\\english\\kaaval_ai_english_negatives_v1.jsonl",
+      "line_number": 110,
+      "observed_speakers": [
+        "PERSON_A",
+        "PERSON_B"
+      ],
+      "status": "pending_confirmation",
+      "reason": "No confirmed target_actor_id assignment; target actor is never inferred."
+    }
+  ],
+  "invalid_records": [],
+  "validation_errors": [],
+  "d2_pipeline_validation": {
+    "config_validation_errors": [],
+    "root_integrity_errors": [],
+    "audit_status": "NOT_RUN",
+    "audit_errors": [],
+    "audit_warnings": [],
+    "annotator_template_generated": false,
+    "annotator_packet_audit_status": "NOT_RUN",
+    "annotator_packet_audit_errors": [],
+    "split_and_leakage_status": "SKIPPED",
+    "leakage_errors": [],
+    "leakage_warnings": [],
+    "xlsx_submission_errors": [],
+    "xlsx_submissions_validated": 0
+  }
+}
