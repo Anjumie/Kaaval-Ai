@@ -1,6 +1,6 @@
 KAAVAL-AI English Synthetic Dataset & Pilot Template — D2 Field Mapping Specification
 Official Reference Schema: KAAVAL-AI D2 (ml/data/schemas.py, ml/data/validate.py, ml/data/annotate.py, ml/data/audit.py, ml/data/export.py, ml/data/config.json)
-Source English Dataset: data/synthetic/english/aditya_english_sample.jsonl (immutable — never modified or overwritten)
+Source English Datasets: data/synthetic/english/kaaval_ai_english_negatives_v1.jsonl (110 canonical records: SYN_ADI_0001–SYN_ADI_0110) and data/synthetic/english/aditya_english_sample.jsonl (initial 10-record subset SYN_ADI_0001–SYN_ADI_0010) (immutable — never modified or overwritten)
 Adapter Module: ml/data/english_adapter.py
 1. Governance & Non-Negotiable Rules
 Original Dataset Immutability: data/synthetic/english/aditya_english_sample.jsonl is treated as read-only source input. Every non-D2 field is preserved in a separate lossless sidecar archive (preserved_source_fields.jsonl).
@@ -18,6 +18,11 @@ Target-actor non-system messages (speaker_id == target_actor_id and not is_syste
 Other non-system participants (speaker_id != target_actor_id and not is_system) must receive not_applicable across all 5 dimensions.
 System messages (is_system == True, speaker_id == None) are excluded from annotation pairs and sliding windows.
 label == "unknown" strictly requires a non-empty unknown_reason from UnknownReason (ambiguous_context, insufficient_history, incomplete_export, non_target_speaker_ambiguity, language_translation_uncertain, other). Non-unknown labels must have unknown_reason = None.
+Cross-File Duplicate Conversation ID Detection:
+Every loaded conversation (confirmed, pending, or invalid) is tracked in a global seen_conversation_ids index across all --source-jsonl and --pilot-source-dir inputs. Passing overlapping files (such as aditya_english_sample.jsonl alongside kaaval_ai_english_negatives_v1.jsonl) flags every duplicate in duplicate_conversation_ids and invalid_records, prevents double-counting in pending/confirmed outputs, and returns a failing source structural validation status ("FAIL").
+Separated Structural Source Validation vs. D2 Pipeline Validation:
+source_structural_validation verifies JSONL parsing, required message fields, timestamps, and unique conversation_ids across all source inputs (status: "PASS" | "FAIL").
+d2_pipeline_validation validates actual converted D2 output via audit_dataset_directory, audit_annotator_packet, split_conversations, and detect_leakage. When 0 D2 conversations are converted, d2_validation_executed is false, d2_audit_passed is false, status is "NOT_RUN", and d2_validation_error_count is null so an unexecuted D2 audit is never misread as passing with zero errors.
 2. Conversation-Level Field Mapping
 Source Field	Source Format / Example	D2 Destination	Handling & Validation Rule
 conversation_id	"SYN_ADI_0001" or "pilot-conv-001"	d2_conversation.conversation_id & authoring_metadata.conversation_id	Stripped non-empty identifier (validate_identifier).

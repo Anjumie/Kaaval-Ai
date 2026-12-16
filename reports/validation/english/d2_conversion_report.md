@@ -1,19 +1,45 @@
 # KAAVAL-AI English Dataset → D2 Conversion Report
 
-- **Generated at:** `2026-12-15T17:15:12.805220+00:00`
+- **Generated at:** `2026-12-16T15:55:11.876835+00:00`
 - **Original files preserved (SHA-256 unchanged):** `True`
 - **Preserved sidecar archive:** `data\d2\english_pilot\preserved_source_fields.jsonl`
 
 ## Summary
 
-| Metric | Count |
+| Metric | Value |
 |---|---:|
-| Source conversations inspected | 120 |
+| Source records inspected | 110 |
+| Unique conversation IDs | 110 |
+| Duplicate conversation IDs | 0 |
 | Successful D2 conversions | 0 |
 | Confirmed pilot assignments awaiting raw source files | 5 |
-| Missing / pending target assignments | 120 |
+| Missing / pending target assignments | 110 |
 | Invalid records | 0 |
-| D2 validation errors | 0 |
+| Source structural validation status | `PASS` (0 error(s)) |
+| D2 pipeline validation executed | `False` |
+| D2 pipeline validation status | `NOT_RUN` (`d2_audit_passed=False`) |
+| D2 pipeline validation errors | `N/A (NOT_RUN — 0 D2 records converted)` |
+
+## 1. Source Structural Validation (Input & Deduplication)
+
+- Status: `PASS`
+- Records inspected: `110` | Unique conversation IDs: `110`
+- Duplicate conversation IDs detected: `0`
+- Invalid records: `0`
+
+## 2. D2 Pipeline Validation (Converted D2 Output Only)
+
+- D2 validation executed: `False` (`d2_records_validated=0`)
+- D2 validation status: `NOT_RUN` (`d2_audit_passed=False`)
+- Static D2 config validation: `PASS` (`0` error(s))
+- Audit status: `NOT_RUN`
+- Annotator packet audit status: `NOT_RUN`
+- Split & leakage check: `SKIPPED`
+- Note: D2 conversation audit, annotator packet audit, and split/leakage checks did not execute because 0 records were converted to D2 format (pending English source records withheld and confirmed pilot raw source files unavailable).
+
+## Duplicate Conversation IDs
+
+- None.
 
 ## Confirmed Assignments Awaiting Raw Pilot Source Files
 
@@ -29,16 +55,6 @@
 
 ## Missing / Pending Target Assignments
 
-- `SYN_ADI_0001` (`pending_confirmation`): speakers=['PERSON_A', 'PERSON_B'] — English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target.
-- `SYN_ADI_0002` (`pending_confirmation`): speakers=['PERSON_A', 'PERSON_B'] — English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target.
-- `SYN_ADI_0003` (`pending_confirmation`): speakers=['PERSON_A', 'PERSON_B'] — English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target.
-- `SYN_ADI_0004` (`pending_confirmation`): speakers=['PERSON_A', 'PERSON_B'] — English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target.
-- `SYN_ADI_0005` (`pending_confirmation`): speakers=['PERSON_A', 'PERSON_B'] — English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target.
-- `SYN_ADI_0006` (`pending_confirmation`): speakers=['PERSON_A', 'PERSON_B'] — English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target.
-- `SYN_ADI_0007` (`pending_confirmation`): speakers=['PERSON_A', 'PERSON_B'] — English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target.
-- `SYN_ADI_0008` (`pending_confirmation`): speakers=['PERSON_A', 'PERSON_B'] — English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target.
-- `SYN_ADI_0009` (`pending_confirmation`): speakers=['PERSON_A', 'PERSON_B'] — English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target.
-- `SYN_ADI_0010` (`pending_confirmation`): speakers=['PERSON_A', 'PERSON_B'] — English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target.
 - `SYN_ADI_0001` (`pending_confirmation`): speakers=['PERSON_A', 'PERSON_B'] — English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target.
 - `SYN_ADI_0002` (`pending_confirmation`): speakers=['PERSON_A', 'PERSON_B'] — English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target.
 - `SYN_ADI_0003` (`pending_confirmation`): speakers=['PERSON_A', 'PERSON_B'] — English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target.
@@ -153,11 +169,3 @@
 ## Invalid Records
 
 - None.
-
-## D2 Pipeline Validation Results
-
-- Config validation errors: `0`
-- Audit status: `NOT_RUN`
-- Annotator packet audit status: `NOT_RUN`
-- Split & leakage check: `SKIPPED`
-- Validation errors: `0`

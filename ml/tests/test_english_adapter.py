@@ -12,6 +12,7 @@ from ml.data.annotate import TEMPLATE_COLUMNS
 from ml.data.audit import audit_annotator_packet, audit_dataset_directory
 from ml.data.english_adapter import (
     convert_xlsx_to_d2_submissions,
+    main as adapter_main,
     run_english_to_d2_adapter,
     sha256_file,
 )
@@ -153,12 +154,24 @@ def test_confirmed_pilot_conversion_passes_d2_pipeline_and_preserves_source(tmp_
 
     assert sha256_file(src_jsonl) == before_hash
     assert report["original_files_preserved"] is True
+    assert report["summary"]["total_source_conversations_inspected"] == 7
+    assert report["summary"]["unique_conversation_ids"] == 7
+    assert report["summary"]["duplicate_conversation_ids"] == 0
     assert report["summary"]["successful_d2_conversions"] == 5
     assert report["summary"]["missing_or_pending_assignments"] == 2
     assert report["summary"]["invalid_records"] == 0
-    assert report["summary"]["validation_error_count"] == 0
+    assert report["summary"]["source_structural_validation_status"] == "PASS"
+    assert report["summary"]["source_structural_error_count"] == 0
+    assert report["summary"]["d2_validation_executed"] is True
+    assert report["summary"]["d2_validation_status"] == "PASS"
+    assert report["summary"]["d2_audit_passed"] is True
+    assert report["summary"]["d2_validation_error_count"] == 0
 
     d2_val = report["d2_pipeline_validation"]
+    assert d2_val["status"] == "PASS"
+    assert d2_val["d2_validation_executed"] is True
+    assert d2_val["d2_audit_passed"] is True
+    assert d2_val["d2_records_validated"] == 5
     assert d2_val["audit_status"] == "PASS"
     assert d2_val["annotator_packet_audit_status"] == "PASS"
     assert d2_val["split_and_leakage_status"] == "PASS"
@@ -239,6 +252,12 @@ def test_invalid_records_and_unconfirmed_targets_are_rejected_and_reported(tmp_p
     assert report["missing_assignments"][0]["conversation_id"] == "SYN_UNCONFIRMED_999"
     # 2 invalid conversation records + 1 malformed JSON line
     assert report["summary"]["invalid_records"] == 3
+    assert report["source_structural_validation"]["status"] == "FAIL"
+    assert report["source_structural_validation"]["error_count"] >= 3
+    assert report["d2_pipeline_validation"]["d2_validation_executed"] is False
+    assert report["d2_pipeline_validation"]["d2_audit_passed"] is False
+    assert report["d2_pipeline_validation"]["status"] == "NOT_RUN"
+    assert report["d2_pipeline_validation"]["d2_validation_error_count"] is None
 
 
 def test_xlsx_conversion_enforces_d2_rules_and_rejects_blanks(tmp_path: Path) -> None:
@@ -343,8 +362,105 @@ def test_workspace_english_sample_remains_pending_and_untouched(tmp_path: Path) 
     assert sha256_file(sample_path) == before_hash
     assert report["original_files_preserved"] is True
     assert report["summary"]["total_source_conversations_inspected"] == 10
+    assert report["summary"]["unique_conversation_ids"] == 10
+    assert report["summary"]["duplicate_conversation_ids"] == 0
     assert report["summary"]["successful_d2_conversions"] == 0
     assert report["summary"]["confirmed_assignments_awaiting_source"] == 5
     assert report["summary"]["missing_or_pending_assignments"] == 10
     assert report["summary"]["invalid_records"] == 0
-    assert report["summary"]["validation_error_count"] == 0
+    assert report["summary"]["source_structural_validation_status"] == "PASS"
+    assert report["summary"]["source_structural_error_count"] == 0
+    # Zero D2 conversions must NEVER report a passing D2 audit.
+    assert report["summary"]["d2_validation_executed"] is False
+    assert report["summary"]["d2_validation_status"] == "NOT_RUN"
+    assert report["summary"]["d2_audit_passed"] is False
+    assert report["summary"]["d2_validation_error_count"] is None
+    assert report["d2_pipeline_validation"]["audit_status"] == "NOT_RUN"
+    assert report["d2_pipeline_validation"]["split_and_leakage_status"] == "SKIPPED"
+
+
+def test_combined_overlapping_jsonl_files_flag_duplicate_conversation_ids(tmp_path: Path) -> None:
+    # 1) Synthetic cross-file duplicate test covering pending IDs (and conflicting content)
+    file_a = tmp_path / "sample_10.jsonl"
+    file_b = tmp_path / "negatives_overlap.jsonl"
+    shared_recs = [_make_source_conv(f"SYN_ADI_{i:04d}", speakers=("PERSON_A", "PERSON_B")) for i in range(1, 11)]
+    extra_recs = [_make_source_conv(f"SYN_ADI_{i:04d}", speakers=("PERSON_A", "PERSON_B")) for i in range(11, 21)]
+    file_a.write_text("".join(json.dumps(r) + "\n" for r in shared_recs), encoding="utf-8")
+    file_b.write_text("".join(json.dumps(r) + "\n" for r in (shared_recs + extra_recs)), encoding="utf-8")
+
+    reg_path = tmp_path / "registry.json"
+    reg_path.write_text(json.dumps({"confirmed_assignments": {}, "pending_assignments": {}}), encoding="utf-8")
+
+    report = run_english_to_d2_adapter(
+        source_jsonl_paths=[file_a, file_b],
+        assignment_registry_path=reg_path,
+        output_dir=tmp_path / "dup_out",
+        report_json_path=tmp_path / "dup_report.json",
+        report_md_path=tmp_path / "dup_report.md",
+    )
+
+    assert report["summary"]["total_source_conversations_inspected"] == 30
+    assert report["summary"]["unique_conversation_ids"] == 20
+    assert report["summary"]["duplicate_conversation_ids"] == 10
+    assert report["summary"]["missing_or_pending_assignments"] == 20
+    assert report["summary"]["invalid_records"] == 10
+    assert report["source_structural_validation"]["status"] == "FAIL"
+    assert report["source_structural_validation"]["duplicate_conversation_id_count"] == 10
+    assert report["d2_pipeline_validation"]["d2_validation_executed"] is False
+    assert report["d2_pipeline_validation"]["d2_audit_passed"] is False
+    assert report["d2_pipeline_validation"]["status"] == "NOT_RUN"
+    assert report["d2_pipeline_validation"]["d2_validation_error_count"] is None
+    assert [d["conversation_id"] for d in report["duplicate_conversation_ids"]] == [
+        f"SYN_ADI_{i:04d}" for i in range(1, 11)
+    ]
+
+    # Verify CLI exits non-zero when duplicate IDs are present.
+    exit_code = adapter_main(
+        [
+            "--source-jsonl",
+            str(file_a),
+            str(file_b),
+            "--assignments",
+            str(reg_path),
+            "--output-dir",
+            str(tmp_path / "dup_cli_out"),
+            "--report-json",
+            str(tmp_path / "dup_cli_report.json"),
+            "--report-md",
+            str(tmp_path / "dup_cli_report.md"),
+        ]
+    )
+    assert exit_code == 1
+
+    # 2) Combined real workspace files: aditya_english_sample.jsonl (10) + kaaval_ai_english_negatives_v1.jsonl (110)
+    sample_path = Path("data/synthetic/english/aditya_english_sample.jsonl")
+    negatives_path = Path("data/synthetic/english/kaaval_ai_english_negatives_v1.jsonl")
+    workspace_registry = Path("ml/data/pilot_assignments_english.json")
+    assert sample_path.is_file() and negatives_path.is_file()
+
+    before_sample_hash = sha256_file(sample_path)
+    before_negatives_hash = sha256_file(negatives_path)
+    combined_report = run_english_to_d2_adapter(
+        source_jsonl_paths=[sample_path, negatives_path],
+        assignment_registry_path=workspace_registry,
+        output_dir=tmp_path / "combined_out",
+        report_json_path=tmp_path / "combined_report.json",
+        report_md_path=tmp_path / "combined_report.md",
+    )
+    assert sha256_file(sample_path) == before_sample_hash
+    assert sha256_file(negatives_path) == before_negatives_hash
+    assert combined_report["original_files_preserved"] is True
+    assert combined_report["summary"]["total_source_conversations_inspected"] == 120
+    assert combined_report["summary"]["unique_conversation_ids"] == 110
+    assert combined_report["summary"]["duplicate_conversation_ids"] == 10
+    assert combined_report["summary"]["missing_or_pending_assignments"] == 110
+    assert combined_report["summary"]["invalid_records"] == 10
+    assert combined_report["summary"]["successful_d2_conversions"] == 0
+    assert combined_report["summary"]["confirmed_assignments_awaiting_source"] == 5
+    assert combined_report["summary"]["source_structural_validation_status"] == "FAIL"
+    assert combined_report["summary"]["d2_validation_executed"] is False
+    assert combined_report["summary"]["d2_audit_passed"] is False
+    assert combined_report["summary"]["d2_validation_error_count"] is None
+    assert [d["conversation_id"] for d in combined_report["duplicate_conversation_ids"]] == [
+        f"SYN_ADI_{i:04d}" for i in range(1, 11)
+    ]

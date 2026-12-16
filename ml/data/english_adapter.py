@@ -229,6 +229,88 @@ def _build_preserved_sidecar(
     }
 
 
+def _canonical_record_sha256(raw_record: Mapping[str, Any]) -> str:
+    """Compute a deterministic SHA-256 fingerprint for duplicate-record comparison."""
+    canonical = json.dumps(raw_record, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return compute_text_sha256(canonical)
+
+
+def _validate_source_structure(raw_record: Mapping[str, Any]) -> list[str]:
+    """Validate structural source requirements independent of D2 target assignment."""
+    errors: list[str] = []
+    cid_raw = raw_record.get("conversation_id")
+    if not isinstance(cid_raw, str) or not cid_raw.strip():
+        return ["Missing or empty conversation_id"]
+    try:
+        cid = validate_identifier(cid_raw)
+    except Exception as exc:
+        return [f"Invalid conversation_id {cid_raw!r}: {exc}"]
+
+    raw_messages = raw_record.get("messages")
+    if not isinstance(raw_messages, list) or not raw_messages:
+        errors.append(f"{cid}: messages must be a non-empty list")
+        return errors
+
+    seen_msg_ids: set[str] = set()
+    prev_ts: Optional[int] = None
+
+    for idx, msg in enumerate(raw_messages, start=1):
+        if not isinstance(msg, Mapping):
+            errors.append(f"{cid}: message #{idx} is not a JSON object")
+            continue
+
+        mid_raw = msg.get("message_id")
+        if not isinstance(mid_raw, str) or not mid_raw.strip():
+            errors.append(f"{cid}: message #{idx} missing message_id")
+            continue
+        try:
+            mid = validate_identifier(mid_raw)
+        except Exception as exc:
+            errors.append(f"{cid}: message #{idx} invalid message_id {mid_raw!r}: {exc}")
+            continue
+
+        if mid in seen_msg_ids:
+            errors.append(f"{cid}/{mid}: duplicate message_id within conversation")
+        seen_msg_ids.add(mid)
+
+        is_system = bool(msg.get("is_system", False))
+        speaker_raw = msg.get("speaker_id") if "speaker_id" in msg else msg.get("speaker")
+        if not is_system:
+            if not isinstance(speaker_raw, str) or not speaker_raw.strip():
+                errors.append(f"{cid}/{mid}: non-system message missing speaker_id")
+            else:
+                try:
+                    validate_identifier(speaker_raw)
+                except Exception as exc:
+                    errors.append(f"{cid}/{mid}: invalid speaker_id {speaker_raw!r}: {exc}")
+
+        text_raw = msg.get("content") if "content" in msg else msg.get("original_text")
+        if not isinstance(text_raw, str) or not text_raw.strip():
+            errors.append(f"{cid}/{mid}: message text is empty")
+
+        ts_offset = msg.get("timestamp_offset_minutes")
+        if ts_offset is not None:
+            if type(ts_offset) is not int:
+                errors.append(f"{cid}/{mid}: timestamp_offset_minutes must be an integer")
+            elif ts_offset < 0:
+                errors.append(f"{cid}/{mid}: timestamp_offset_minutes cannot be negative")
+            elif prev_ts is not None and ts_offset < prev_ts:
+                errors.append(
+                    f"{cid}/{mid}: timestamp_offset_minutes decreases ({ts_offset} < {prev_ts})"
+                )
+            else:
+                prev_ts = ts_offset
+
+        review_status = msg.get("review_status")
+        stage_labels = msg.get("stage_labels")
+        if isinstance(stage_labels, list) and stage_labels and review_status == "PENDING":
+            errors.append(
+                f"{cid}/{mid}: PENDING message carries non-empty stage_labels {stage_labels!r}"
+            )
+
+    return errors
+
+
 def _validate_and_convert_record(
     raw_record: Mapping[str, Any],
     *,
@@ -710,6 +792,8 @@ def run_english_to_d2_adapter(
     converted_conversations: list[ConversationRecord] = []
     manifest_entries: list[dict[str, Any]] = []
     seen_confirmed_cids: set[str] = set()
+    seen_conversation_ids: dict[str, dict[str, Any]] = {}
+    duplicate_conversation_ids: list[dict[str, Any]] = []
 
     d2_batch_dir = output_dir / "d2_batch"
     d2_batch_dir.mkdir(parents=True, exist_ok=True)
@@ -717,7 +801,7 @@ def run_english_to_d2_adapter(
     for old_file in d2_batch_dir.glob("pilot_conv_*.json"):
         old_file.unlink()
 
-    for idx, (src_file, line_no, raw_rec) in enumerate(all_raw_records, start=1):
+    for _, (src_file, line_no, raw_rec) in enumerate(all_raw_records, start=1):
         cid = raw_rec.get("conversation_id")
         if not isinstance(cid, str) or not cid.strip():
             invalid_records.append(
@@ -725,15 +809,83 @@ def run_english_to_d2_adapter(
                     "source_file": src_file,
                     "line_number": line_no,
                     "conversation_id": None,
+                    "error_type": "missing_conversation_id",
                     "errors": ["Missing or empty conversation_id"],
                 }
             )
             continue
         cid_clean = cid.strip()
+        rec_sha256 = _canonical_record_sha256(raw_rec)
+
+        if cid_clean in seen_conversation_ids:
+            first_seen = seen_conversation_ids[cid_clean]
+            reason = (
+                f"Duplicate conversation_id {cid_clean!r} already seen at "
+                f"{first_seen['source_file']}:{first_seen['line_number']}"
+            )
+            is_identical = rec_sha256 == first_seen["record_sha256"]
+            duplicate_conversation_ids.append(
+                {
+                    "conversation_id": cid_clean,
+                    "first_source_file": first_seen["source_file"],
+                    "first_line_number": first_seen["line_number"],
+                    "first_assignment_status": first_seen["assignment_status"],
+                    "duplicate_source_file": src_file,
+                    "duplicate_line_number": line_no,
+                    "content_identical": is_identical,
+                    "reason": reason,
+                }
+            )
+            invalid_records.append(
+                {
+                    "source_file": src_file,
+                    "line_number": line_no,
+                    "conversation_id": cid_clean,
+                    "error_type": "duplicate_conversation_id",
+                    "first_seen": {
+                        "source_file": first_seen["source_file"],
+                        "line_number": first_seen["line_number"],
+                    },
+                    "content_identical": is_identical,
+                    "errors": [reason],
+                }
+            )
+            continue
+
+        seen_conversation_ids[cid_clean] = {
+            "source_file": src_file,
+            "line_number": line_no,
+            "record_sha256": rec_sha256,
+            "assignment_status": "unknown",
+        }
+
+        struct_errors = _validate_source_structure(raw_rec)
+        if struct_errors:
+            seen_conversation_ids[cid_clean]["assignment_status"] = "invalid_record"
+            invalid_records.append(
+                {
+                    "source_file": src_file,
+                    "line_number": line_no,
+                    "conversation_id": cid_clean,
+                    "error_type": "source_structural_error",
+                    "errors": struct_errors,
+                }
+            )
+            preserved_sidecars.append(
+                _build_preserved_sidecar(
+                    raw_rec,
+                    source_file=src_file,
+                    line_number=line_no,
+                    assignment_status="invalid_record",
+                    target_actor_id=confirmed_map.get(cid_clean, {}).get("target_actor_id"),
+                )
+            )
+            continue
 
         if cid_clean in confirmed_map:
             assignment = confirmed_map[cid_clean]
             if assignment.get("status") != "confirmed":
+                seen_conversation_ids[cid_clean]["assignment_status"] = "pending_confirmation"
                 missing_assignments.append(
                     {
                         "conversation_id": cid_clean,
@@ -761,26 +913,17 @@ def run_english_to_d2_adapter(
                 )
                 continue
 
-            if cid_clean in seen_confirmed_cids:
-                invalid_records.append(
-                    {
-                        "source_file": src_file,
-                        "line_number": line_no,
-                        "conversation_id": cid_clean,
-                        "errors": [f"Duplicate confirmed conversation_id {cid_clean!r}"],
-                    }
-                )
-                continue
-
             envelope, lang_rows, rec_errors = _validate_and_convert_record(
                 raw_rec, assignment=assignment
             )
             if rec_errors or envelope is None:
+                seen_conversation_ids[cid_clean]["assignment_status"] = "invalid_record"
                 invalid_records.append(
                     {
                         "source_file": src_file,
                         "line_number": line_no,
                         "conversation_id": cid_clean,
+                        "error_type": "d2_conversion_error",
                         "errors": rec_errors,
                     }
                 )
@@ -795,6 +938,7 @@ def run_english_to_d2_adapter(
                 )
                 continue
 
+            seen_conversation_ids[cid_clean]["assignment_status"] = "confirmed"
             seen_confirmed_cids.add(cid_clean)
             conv_obj = ConversationRecord.model_validate(envelope["d2_conversation"])
             converted_conversations.append(conv_obj)
@@ -846,6 +990,7 @@ def run_english_to_d2_adapter(
                 }
             )
         else:
+            seen_conversation_ids[cid_clean]["assignment_status"] = "pending_confirmation"
             pending_entry = pending_map.get(cid_clean, {})
             observed_speakers = sorted(
                 {
@@ -906,9 +1051,36 @@ def run_english_to_d2_adapter(
         encoding="utf-8",
     )
 
-    # Write coordinator-only authoring_manifest.json only if there are converted D2 conversations.
+    # 1. Source structural validation summary (completely separate from D2 pipeline audit).
+    source_structural_errors: list[str] = []
+    for rec_err in invalid_records:
+        cid_label = rec_err.get("conversation_id") or "<missing_conversation_id>"
+        src_label = rec_err.get("source_file", "<unknown_source>")
+        line_label = rec_err.get("line_number", "?")
+        for msg_err in rec_err.get("errors", []):
+            source_structural_errors.append(f"{src_label}:{line_label} ({cid_label}): {msg_err}")
+
+    source_structural_validation: dict[str, Any] = {
+        "status": "FAIL" if (invalid_records or duplicate_conversation_ids) else "PASS",
+        "passed": not bool(invalid_records or duplicate_conversation_ids),
+        "total_source_records_inspected": len(all_raw_records),
+        "unique_conversation_ids": len(seen_conversation_ids),
+        "duplicate_conversation_id_count": len(duplicate_conversation_ids),
+        "invalid_record_count": len(invalid_records),
+        "error_count": len(source_structural_errors),
+        "errors": source_structural_errors,
+    }
+
+    # 2. D2 pipeline validation (explicitly NOT_RUN / d2_audit_passed=False when 0 conversations converted).
+    config_errors = validate_config(load_config())
     d2_validation_results: dict[str, Any] = {
-        "config_validation_errors": validate_config(load_config()),
+        "status": "NOT_RUN",
+        "d2_validation_executed": False,
+        "d2_audit_passed": False,
+        "d2_records_validated": 0,
+        "d2_validation_error_count": None,
+        "config_validation_status": "FAIL" if config_errors else "PASS",
+        "config_validation_errors": config_errors,
         "root_integrity_errors": [],
         "audit_status": "NOT_RUN",
         "audit_errors": [],
@@ -921,6 +1093,12 @@ def run_english_to_d2_adapter(
         "leakage_warnings": [],
         "xlsx_submission_errors": [],
         "xlsx_submissions_validated": 0,
+        "errors": [],
+        "note": (
+            "D2 conversation audit, annotator packet audit, and split/leakage checks "
+            "did not execute because 0 records were converted to D2 format "
+            "(pending English source records withheld and confirmed pilot raw source files unavailable)."
+        ),
     }
 
     if converted_conversations:
@@ -1007,6 +1185,29 @@ def run_english_to_d2_adapter(
             )
             d2_validation_results["xlsx_submissions_validated"] = len(subs)
             d2_validation_results["xlsx_submission_errors"] = xlsx_errs
+
+        d2_pipeline_errors: list[str] = (
+            list(d2_validation_results["config_validation_errors"])
+            + list(d2_validation_results["root_integrity_errors"])
+            + list(d2_validation_results["audit_errors"])
+            + list(d2_validation_results["annotator_packet_audit_errors"])
+            + list(d2_validation_results["leakage_errors"])
+            + list(d2_validation_results["xlsx_submission_errors"])
+        )
+        d2_audit_passed = (
+            d2_validation_results["audit_status"] == "PASS"
+            and d2_validation_results["annotator_packet_audit_status"] == "PASS"
+            and len(d2_pipeline_errors) == 0
+        )
+        d2_validation_results["d2_validation_executed"] = True
+        d2_validation_results["d2_records_validated"] = len(converted_conversations)
+        d2_validation_results["d2_validation_error_count"] = len(d2_pipeline_errors)
+        d2_validation_results["d2_audit_passed"] = d2_audit_passed
+        d2_validation_results["status"] = "PASS" if d2_audit_passed else "FAIL"
+        d2_validation_results["errors"] = d2_pipeline_errors
+        d2_validation_results["note"] = (
+            f"Executed D2 pipeline validation against {len(converted_conversations)} converted conversation(s)."
+        )
     else:
         # Ensure stale manifest isn't left behind if 0 conversions happened.
         stale_manifest = d2_batch_dir / "authoring_manifest.json"
@@ -1016,18 +1217,17 @@ def run_english_to_d2_adapter(
             d2_validation_results["xlsx_submission_errors"] = [
                 "Cannot validate Excel submission without converted D2 source ConversationRecords."
             ]
+        not_run_errors = (
+            list(d2_validation_results["config_validation_errors"])
+            + list(d2_validation_results["xlsx_submission_errors"])
+        )
+        d2_validation_results["errors"] = not_run_errors
+        if not_run_errors:
+            d2_validation_results["status"] = "FAIL"
+            d2_validation_results["d2_validation_error_count"] = len(not_run_errors)
 
     source_hashes_after = {path_str: sha256_file(Path(path_str)) for path_str in source_hashes_before}
     original_files_preserved = source_hashes_before == source_hashes_after
-
-    all_validation_errors: list[str] = (
-        list(d2_validation_results["config_validation_errors"])
-        + list(d2_validation_results["root_integrity_errors"])
-        + list(d2_validation_results["audit_errors"])
-        + list(d2_validation_results["annotator_packet_audit_errors"])
-        + list(d2_validation_results["leakage_errors"])
-        + list(d2_validation_results["xlsx_submission_errors"])
-    )
 
     report = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -1040,18 +1240,26 @@ def run_english_to_d2_adapter(
         "language_sidecar_file": str(lang_sidecar_path),
         "summary": {
             "total_source_conversations_inspected": len(all_raw_records),
+            "unique_conversation_ids": len(seen_conversation_ids),
+            "duplicate_conversation_ids": len(duplicate_conversation_ids),
             "successful_d2_conversions": len(successful_conversions),
             "confirmed_assignments_awaiting_source": len(confirmed_awaiting_source),
             "missing_or_pending_assignments": len(missing_assignments),
             "invalid_records": len(invalid_records),
-            "validation_error_count": len(all_validation_errors),
+            "source_structural_validation_status": source_structural_validation["status"],
+            "source_structural_error_count": source_structural_validation["error_count"],
+            "d2_validation_executed": d2_validation_results["d2_validation_executed"],
+            "d2_validation_status": d2_validation_results["status"],
+            "d2_audit_passed": d2_validation_results["d2_audit_passed"],
+            "d2_validation_error_count": d2_validation_results["d2_validation_error_count"],
         },
+        "source_structural_validation": source_structural_validation,
+        "d2_pipeline_validation": d2_validation_results,
+        "duplicate_conversation_ids": duplicate_conversation_ids,
         "successful_conversions": successful_conversions,
         "confirmed_assignments_awaiting_source": confirmed_awaiting_source,
         "missing_assignments": missing_assignments,
         "invalid_records": invalid_records,
-        "validation_errors": all_validation_errors,
-        "d2_pipeline_validation": d2_validation_results,
     }
 
     if report_json_path is not None:
@@ -1069,6 +1277,14 @@ def run_english_to_d2_adapter(
 
 def _format_markdown_report(report: Mapping[str, Any]) -> str:
     s = report["summary"]
+    ssv = report["source_structural_validation"]
+    d2v = report["d2_pipeline_validation"]
+    d2_err_display = (
+        str(d2v["d2_validation_error_count"])
+        if d2v["d2_validation_error_count"] is not None
+        else "N/A (NOT_RUN — 0 D2 records converted)"
+    )
+
     lines = [
         "# KAAVAL-AI English Dataset → D2 Conversion Report",
         "",
@@ -1078,18 +1294,57 @@ def _format_markdown_report(report: Mapping[str, Any]) -> str:
         "",
         "## Summary",
         "",
-        f"| Metric | Count |",
-        f"|---|---:|",
-        f"| Source conversations inspected | {s['total_source_conversations_inspected']} |",
+        "| Metric | Value |",
+        "|---|---:|",
+        f"| Source records inspected | {s['total_source_conversations_inspected']} |",
+        f"| Unique conversation IDs | {s['unique_conversation_ids']} |",
+        f"| Duplicate conversation IDs | {s['duplicate_conversation_ids']} |",
         f"| Successful D2 conversions | {s['successful_d2_conversions']} |",
         f"| Confirmed pilot assignments awaiting raw source files | {s['confirmed_assignments_awaiting_source']} |",
         f"| Missing / pending target assignments | {s['missing_or_pending_assignments']} |",
         f"| Invalid records | {s['invalid_records']} |",
-        f"| D2 validation errors | {s['validation_error_count']} |",
+        f"| Source structural validation status | `{ssv['status']}` ({ssv['error_count']} error(s)) |",
+        f"| D2 pipeline validation executed | `{d2v['d2_validation_executed']}` |",
+        f"| D2 pipeline validation status | `{d2v['status']}` (`d2_audit_passed={d2v['d2_audit_passed']}`) |",
+        f"| D2 pipeline validation errors | `{d2_err_display}` |",
         "",
-        "## Confirmed Assignments Awaiting Raw Pilot Source Files",
+        "## 1. Source Structural Validation (Input & Deduplication)",
+        "",
+        f"- Status: `{ssv['status']}`",
+        f"- Records inspected: `{ssv['total_source_records_inspected']}` | Unique conversation IDs: `{ssv['unique_conversation_ids']}`",
+        f"- Duplicate conversation IDs detected: `{ssv['duplicate_conversation_id_count']}`",
+        f"- Invalid records: `{ssv['invalid_record_count']}`",
+        "",
+        "## 2. D2 Pipeline Validation (Converted D2 Output Only)",
+        "",
+        f"- D2 validation executed: `{d2v['d2_validation_executed']}` (`d2_records_validated={d2v['d2_records_validated']}`)",
+        f"- D2 validation status: `{d2v['status']}` (`d2_audit_passed={d2v['d2_audit_passed']}`)",
+        f"- Static D2 config validation: `{d2v['config_validation_status']}` (`{len(d2v['config_validation_errors'])}` error(s))",
+        f"- Audit status: `{d2v['audit_status']}`",
+        f"- Annotator packet audit status: `{d2v['annotator_packet_audit_status']}`",
+        f"- Split & leakage check: `{d2v['split_and_leakage_status']}`",
+        f"- Note: {d2v['note']}",
         "",
     ]
+
+    if d2v["errors"]:
+        lines.append("### D2 Pipeline Validation Errors")
+        for err in d2v["errors"]:
+            lines.append(f"- {err}")
+        lines.append("")
+
+    lines.extend(["## Duplicate Conversation IDs", ""])
+    if report["duplicate_conversation_ids"]:
+        for item in report["duplicate_conversation_ids"]:
+            lines.append(
+                f"- `{item['conversation_id']}`: first seen at `{item['first_source_file']}:{item['first_line_number']}`, "
+                f"duplicate at `{item['duplicate_source_file']}:{item['duplicate_line_number']}` "
+                f"(identical={item['content_identical']})"
+            )
+    else:
+        lines.append("- None.")
+
+    lines.extend(["", "## Confirmed Assignments Awaiting Raw Pilot Source Files", ""])
     if report["confirmed_assignments_awaiting_source"]:
         for item in report["confirmed_assignments_awaiting_source"]:
             lines.append(
@@ -1122,24 +1377,11 @@ def _format_markdown_report(report: Mapping[str, Any]) -> str:
     if report["invalid_records"]:
         for item in report["invalid_records"]:
             lines.append(
-                f"- `{item.get('conversation_id')}` (line {item.get('line_number')}): {'; '.join(item.get('errors', []))}"
+                f"- `{item.get('conversation_id')}` (`{item.get('source_file')}:{item.get('line_number')}`): "
+                f"{'; '.join(item.get('errors', []))}"
             )
     else:
         lines.append("- None.")
-
-    lines.extend(["", "## D2 Pipeline Validation Results", ""])
-    d2v = report["d2_pipeline_validation"]
-    lines.append(f"- Config validation errors: `{len(d2v['config_validation_errors'])}`")
-    lines.append(f"- Audit status: `{d2v['audit_status']}`")
-    lines.append(f"- Annotator packet audit status: `{d2v['annotator_packet_audit_status']}`")
-    lines.append(f"- Split & leakage check: `{d2v['split_and_leakage_status']}`")
-    if report["validation_errors"]:
-        lines.append("")
-        lines.append("### Validation Errors")
-        for err in report["validation_errors"]:
-            lines.append(f"- {err}")
-    else:
-        lines.append("- Validation errors: `0`")
 
     lines.append("")
     return "\n".join(lines)
@@ -1153,7 +1395,7 @@ def _parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
         "--source-jsonl",
         type=Path,
         nargs="*",
-        default=[Path("data/synthetic/english/aditya_english_sample.jsonl")],
+        default=[Path("data/synthetic/english/kaaval_ai_english_negatives_v1.jsonl")],
     )
     parser.add_argument(
         "--assignments",
@@ -1202,7 +1444,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         xlsx_path=args.xlsx,
     )
     print(json.dumps(report["summary"], indent=2))
-    return 1 if (report["invalid_records"] or report["validation_errors"]) else 0
+    has_source_errors = bool(report["invalid_records"] or report["duplicate_conversation_ids"])
+    has_d2_errors = bool(report["d2_pipeline_validation"]["errors"])
+    return 1 if (has_source_errors or has_d2_errors) else 0
 
 
 if __name__ == "__main__":
