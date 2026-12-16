@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0",
+  "description": "Explicit target-actor assignment registry for KAAVAL-AI English and pilot D2 integration. Never infer target actors from message text or speaker naming conventions.",
+  "confirmed_assignments": {
+    "pilot-conv-001": {
+      "status": "confirmed",
+      "target_actor_id": "actor_a",
+      "speaker_roles": {
+        "actor_a": "target_actor",
+        "actor_b": "non_target"
+      },
+      "template_family": "pilot-fam-001",
+      "root_conversation_id": null,
+      "guideline_version": "docs/annotation_guidelines.md@v1",
+      "observed_message_ids_in_annotator_01_pdf": [
+        "m-002", "m-003", "m-004", "m-005", "m-006",
+        "m-007", "m-008", "m-009", "m-010", "m-011"
+      ],
+      "source_status": "awaiting_raw_pilot_json_or_xlsx"
+    },
+    "pilot-conv-002": {
+      "status": "confirmed",
+      "target_actor_id": "actor_a",
+      "speaker_roles": {
+        "actor_a": "target_actor",
+        "actor_b": "non_target"
+      },
+      "template_family": "pilot-fam-002",
+      "root_conversation_id": null,
+      "guideline_version": "docs/annotation_guidelines.md@v1",
+      "observed_message_ids_in_annotator_01_pdf": [
+        "m-001", "m-002", "m-003", "m-004", "m-005",
+        "m-006", "m-007", "m-008", "m-009", "m-010"
+      ],
+      "source_status": "awaiting_raw_pilot_json_or_xlsx"
+    },
+    "pilot-conv-003": {
+      "status": "confirmed",
+      "target_actor_id": "actor_a",
+      "speaker_roles": {
+        "actor_a": "target_actor",
+        "actor_b": "non_target"
+      },
+      "template_family": "pilot-fam-003",
+      "root_conversation_id": null,
+      "guideline_version": "docs/annotation_guidelines.md@v1",
+      "observed_message_ids_in_annotator_01_pdf": [
+        "m-001", "m-002", "m-003", "m-004", "m-005",
+        "m-006", "m-007", "m-008", "m-009", "m-010"
+      ],
+      "source_status": "awaiting_raw_pilot_json_or_xlsx"
+    },
+    "pilot-conv-004": {
+      "status": "confirmed",
+      "target_actor_id": "actor_a",
+      "speaker_roles": {
+        "actor_a": "target_actor",
+        "actor_b": "non_target"
+      },
+      "template_family": "pilot-fam-004",
+      "root_conversation_id": null,
+      "guideline_version": "docs/annotation_guidelines.md@v1",
+      "observed_message_ids_in_annotator_01_pdf": [
+        "m-001", "m-002", "m-003", "m-004", "m-005",
+        "m-006", "m-007", "m-008", "m-009", "m-010"
+      ],
+      "source_status": "awaiting_raw_pilot_json_or_xlsx"
+    },
+    "pilot-conv-005": {
+      "status": "confirmed",
+      "target_actor_id": "actor_a",
+      "speaker_roles": {
+        "actor_a": "target_actor",
+        "actor_b": "non_target"
+      },
+      "template_family": "pilot-fam-005",
+      "root_conversation_id": null,
+      "guideline_version": "docs/annotation_guidelines.md@v1",
+      "observed_message_ids_in_annotator_01_pdf": [
+        "m-002", "m-003", "m-004", "m-005", "m-006",
+        "m-007", "m-008", "m-009", "m-010"
+      ],
+      "source_status": "awaiting_raw_pilot_json_or_xlsx"
+    }
+  },
+  "pending_assignments": {
+    "SYN_ADI_0001": {
+      "status": "pending_confirmation",
+      "source_file": "data/synthetic/english/aditya_english_sample.jsonl",
+      "observed_speakers": ["PERSON_A", "PERSON_B"],
+      "target_actor_id": null,
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    },
+    "SYN_ADI_0002": {
+      "status": "pending_confirmation",
+      "source_file": "data/synthetic/english/aditya_english_sample.jsonl",
+      "observed_speakers": ["PERSON_A", "PERSON_B"],
+      "target_actor_id": null,
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    },
+    "SYN_ADI_0003": {
+      "status": "pending_confirmation",
+      "source_file": "data/synthetic/english/aditya_english_sample.jsonl",
+      "observed_speakers": ["PERSON_A", "PERSON_B"],
+      "target_actor_id": null,
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    },
+    "SYN_ADI_0004": {
+      "status": "pending_confirmation",
+      "source_file": "data/synthetic/english/aditya_english_sample.jsonl",
+      "observed_speakers": ["PERSON_A", "PERSON_B"],
+      "target_actor_id": null,
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    },
+    "SYN_ADI_0005": {
+      "status": "pending_confirmation",
+      "source_file": "data/synthetic/english/aditya_english_sample.jsonl",
+      "observed_speakers": ["PERSON_A", "PERSON_B"],
+      "target_actor_id": null,
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    },
+    "SYN_ADI_0006": {
+      "status": "pending_confirmation",
+      "source_file": "data/synthetic/english/aditya_english_sample.jsonl",
+      "observed_speakers": ["PERSON_A", "PERSON_B"],
+      "target_actor_id": null,
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    },
+    "SYN_ADI_0007": {
+      "status": "pending_confirmation",
+      "source_file": "data/synthetic/english/aditya_english_sample.jsonl",
+      "observed_speakers": ["PERSON_A", "PERSON_B"],
+      "target_actor_id": null,
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    },
+    "SYN_ADI_0008": {
+      "status": "pending_confirmation",
+      "source_file": "data/synthetic/english/aditya_english_sample.jsonl",
+      "observed_speakers": ["PERSON_A", "PERSON_B"],
+      "target_actor_id": null,
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    },
+    "SYN_ADI_0009": {
+      "status": "pending_confirmation",
+      "source_file": "data/synthetic/english/aditya_english_sample.jsonl",
+      "observed_speakers": ["PERSON_A", "PERSON_B"],
+      "target_actor_id": null,
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    },
+    "SYN_ADI_0010": {
+      "status": "pending_confirmation",
+      "source_file": "data/synthetic/english/aditya_english_sample.jsonl",
+      "observed_speakers": ["PERSON_A", "PERSON_B"],
+      "target_actor_id": null,
+      "reason": "English negative sample has no confirmed target_actor_id; PERSON_A must not be assumed target."
+    }
+  }
+}

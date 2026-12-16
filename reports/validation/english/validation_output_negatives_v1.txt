@@ -1,0 +1,24 @@
+file: kaaval_ai_english_negatives_v1.jsonl   mode: synthetic
+conversations: 110   messages: 678
+negative (benign*) conversations: 110 (100%)
+by scenario_type:
+  benign_college_school: 4
+  benign_disagreement: 4
+  benign_emotional_closeness: 1
+  benign_emotional_support: 4
+  benign_entertainment: 4
+  benign_family: 4
+  benign_friendship: 4
+  benign_hard_negative_adult_youth_professional: 10
+  benign_hard_negative_coercion_lookalike: 14
+  benign_hard_negative_isolation_lookalike: 15
+  benign_hard_negative_secrecy_lookalike: 15
+  benign_hard_negative_sexualization_lookalike: 10
+  benign_hard_negative_teacher_student: 1
+  benign_hard_negative_trust_lookalike: 14
+  benign_hobby: 4
+  benign_privacy_boundary: 2
+by conversation label: none
+messages per conversation: {5: 22, 6: 57, 7: 22, 8: 9}
+warnings: 0   errors: 0
+RESULT: structurally valid. This is NOT human verification and NOT a readiness check.
