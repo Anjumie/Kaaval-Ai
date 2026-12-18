@@ -29,6 +29,7 @@ function EntitiesContent() {
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -71,7 +72,7 @@ function EntitiesContent() {
     return () => {
       cancelled = true;
     };
-  }, [caseId, search, entityType, offset]);
+  }, [caseId, search, entityType, offset, retryCount]);
 
   function changeSearch(value: string) {
     setSearch(value);
@@ -164,7 +165,7 @@ function EntitiesContent() {
           <div className="p-6 text-center">
             <p className="text-sm text-rose-600">{error}</p>
             <button
-              onClick={() => setOffset((current) => current)}
+              onClick={() => setRetryCount((current) => current + 1)}
               className="mt-3 text-sm font-medium text-blue-600 hover:underline"
             >
               Try again
